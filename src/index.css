@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest-950: #0c1f17;
+  --color-forest-900: #132d21;
+  --color-forest-800: #1b3b2b;
+  --color-forest-700: #27513c;
+  --color-forest-600: #35674e;
+  --color-forest-100: #e5ede7;
+
+  --color-cream-50: #fdfbf7;
+  --color-cream-100: #f8f4eb;
+  --color-cream-200: #efe8d8;
+  --color-cream-300: #e2d7c0;
+
+  --color-gold-600: #9f7823;
+  --color-gold-500: #c59b38;
+  --color-gold-400: #d9b45a;
+  --color-gold-200: #f3e4bc;
+
+  --color-ink-900: #14221a;
+  --color-ink-700: #394b40;
+  --color-ink-500: #5c6f63;
+
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --shadow-card-sm: 0 4px 16px rgba(12, 31, 23, 0.06);
+  --shadow-card-md: 0 12px 32px rgba(12, 31, 23, 0.09);
+  --shadow-card-lg: 0 22px 48px rgba(12, 31, 23, 0.14);
+  --shadow-gold: 0 10px 26px rgba(197, 155, 56, 0.28);
+  --shadow-gold-hover: 0 14px 30px rgba(197, 155, 56, 0.36);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroZoom {
+  from {
+    transform: scale(1.01);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--color-ink-900);
+    background-color: var(--color-cream-50);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--color-forest-900);
+    letter-spacing: -0.01em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

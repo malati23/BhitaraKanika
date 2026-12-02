@@ -1,0 +1,478 @@
+import { useState, useEffect } from 'react';
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Clock,
+  CheckCircle2,
+  Send,
+  RotateCcw,
+} from 'lucide-react';
+import { BOOKING_PREVIEW, ROOMS_DATA, SITE_INFO } from '../../data/homestayData';
+import {
+  BTN_FOREST,
+  BTN_GOLD,
+  BTN_OUTLINE_FOREST,
+  CONTAINER_CLASS,
+  SECTION_CLASS,
+} from '../../utils/uiClasses';
+import SectionHeader from '../SectionHeader/SectionHeader';
+
+const INITIAL_FORM = {
+  fullName: '',
+  phone: '',
+  email: '',
+  roomType: 'AC Room',
+  checkIn: '',
+  checkOut: '',
+  guests: '2 Guests',
+  includeSafari: true,
+  message: '',
+};
+
+const INPUT_CLASS =
+  'w-full min-w-0 py-3 px-3.5 rounded-lg border-[1.5px] border-cream-300 bg-cream-50 text-ink-900 text-[0.94rem] transition-all duration-[220ms] focus:outline-none focus:border-forest-700 focus:bg-white focus:shadow-[0_0_0_3px_rgba(39,81,60,0.14)]';
+
+export default function BookingSection({ selectedRoom }) {
+  const [formData, setFormData] = useState(INITIAL_FORM);
+  const [errors, setErrors] = useState({});
+  const [submittedInquiry, setSubmittedInquiry] = useState(null);
+
+  useEffect(() => {
+    if (selectedRoom) {
+      setFormData((prev) => ({ ...prev, roomType: selectedRoom }));
+      setSubmittedInquiry(null);
+    }
+  }, [selectedRoom]);
+
+  const todayStr = new Date().toISOString().split('T')[0];
+
+  const handleChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === 'checkbox' ? checked : value,
+    }));
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: '' }));
+    }
+  };
+
+  const validate = () => {
+    const nextErrors = {};
+    if (!formData.fullName.trim()) {
+      nextErrors.fullName = 'Please enter your full name.';
+    }
+    if (!/^[+\d\s-]{8,15}$/.test(formData.phone.trim())) {
+      nextErrors.phone = 'Please enter a valid contact number.';
+    }
+    if (formData.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      nextErrors.email = 'Please enter a valid email address.';
+    }
+    if (!formData.checkIn) {
+      nextErrors.checkIn = 'Select your check-in date.';
+    }
+    if (!formData.checkOut) {
+      nextErrors.checkOut = 'Select your check-out date.';
+    } else if (formData.checkIn && formData.checkOut <= formData.checkIn) {
+      nextErrors.checkOut = 'Check-out must be after check-in.';
+    }
+    return nextErrors;
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+    setSubmittedInquiry({ ...formData });
+  };
+
+  const handleReset = () => {
+    setSubmittedInquiry(null);
+    setFormData(INITIAL_FORM);
+    setErrors({});
+  };
+
+  const buildMailtoHref = (inquiry) => {
+    const subject = encodeURIComponent(
+      `Booking Inquiry: ${inquiry.roomType} (${inquiry.checkIn} to ${inquiry.checkOut})`
+    );
+    const body = encodeURIComponent(
+      `Hello Bhitarkanika Mangroves Home Stay,\n\n` +
+        `Name: ${inquiry.fullName}\n` +
+        `Phone: ${inquiry.phone}\n` +
+        `Email: ${inquiry.email || 'Not provided'}\n` +
+        `Room Preference: ${inquiry.roomType}\n` +
+        `Check-In: ${inquiry.checkIn}\n` +
+        `Check-Out: ${inquiry.checkOut}\n` +
+        `Guests: ${inquiry.guests}\n` +
+        `Boat Safari Assistance: ${inquiry.includeSafari ? 'Yes' : 'No'}\n` +
+        `Notes: ${inquiry.message || 'None'}\n`
+    );
+    return `mailto:${SITE_INFO.email}?subject=${subject}&body=${body}`;
+  };
+
+  return (
+    <section className={SECTION_CLASS} id="booking">
+      <div
+        className={`${CONTAINER_CLASS} grid grid-cols-1 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] gap-10 lg:gap-[54px] items-start`}
+      >
+        <div>
+          <SectionHeader
+            eyebrow="Reservations &amp; Concierge"
+            title="Reserve Your Mangrove Sanctuary"
+            subtitle="Share your preferred dates and room choice. Our Dangamal hospitality desk confirms availability, seasonal tariff details, and boat safari permits directly."
+            align="left"
+          />
+
+          <div className="mb-5 rounded-[16px] overflow-hidden border border-cream-300 shadow-[var(--shadow-card-sm)] relative">
+            <img
+              src={BOOKING_PREVIEW.image}
+              alt={BOOKING_PREVIEW.imageAlt}
+              className="w-full h-[180px] object-cover"
+              loading="lazy"
+            />
+            <div className="px-4 py-2.5 bg-forest-900 text-gold-400 text-[0.8rem] font-semibold tracking-[0.04em]">
+              {BOOKING_PREVIEW.caption}
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-4">
+            <div className="flex items-start gap-4 py-[18px] px-5 rounded-[14px] bg-cream-100 border border-cream-300">
+              <span
+                className="w-[42px] h-[42px] rounded-xl bg-forest-900 text-gold-400 flex items-center justify-center shrink-0"
+                aria-hidden="true"
+              >
+                <Phone size={19} />
+              </span>
+              <div>
+                <strong className="block text-[0.95rem] text-forest-900 mb-[3px]">
+                  Direct Reservation Desk
+                </strong>
+                <div className="flex flex-wrap gap-y-2 gap-x-[18px]">
+                  {SITE_INFO.phones.map((phone) => (
+                    <a
+                      key={phone}
+                      href={`tel:${phone.replace(/[^+\d]/g, '')}`}
+                      className="text-[0.9rem] text-ink-700 break-words hover:text-gold-600 hover:underline"
+                    >
+                      {phone}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-4 py-[18px] px-5 rounded-[14px] bg-cream-100 border border-cream-300">
+              <span
+                className="w-[42px] h-[42px] rounded-xl bg-forest-900 text-gold-400 flex items-center justify-center shrink-0"
+                aria-hidden="true"
+              >
+                <Mail size={19} />
+              </span>
+              <div>
+                <strong className="block text-[0.95rem] text-forest-900 mb-[3px]">
+                  Email Inquiries
+                </strong>
+                <a
+                  href={`mailto:${SITE_INFO.email}`}
+                  className="text-[0.9rem] text-ink-700 break-words hover:text-gold-600 hover:underline"
+                >
+                  {SITE_INFO.email}
+                </a>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-4 py-[18px] px-5 rounded-[14px] bg-cream-100 border border-cream-300">
+              <span
+                className="w-[42px] h-[42px] rounded-xl bg-forest-900 text-gold-400 flex items-center justify-center shrink-0"
+                aria-hidden="true"
+              >
+                <MapPin size={19} />
+              </span>
+              <div>
+                <strong className="block text-[0.95rem] text-forest-900 mb-[3px]">
+                  Homestay Address
+                </strong>
+                <p className="text-[0.9rem] text-ink-700 break-words">{SITE_INFO.address}</p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-4 py-[18px] px-5 rounded-[14px] bg-cream-100 border border-cream-300">
+              <span
+                className="w-[42px] h-[42px] rounded-xl bg-forest-900 text-gold-400 flex items-center justify-center shrink-0"
+                aria-hidden="true"
+              >
+                <Clock size={19} />
+              </span>
+              <div>
+                <strong className="block text-[0.95rem] text-forest-900 mb-[3px]">
+                  Check-In, Check-Out &amp; Policy
+                </strong>
+                <p className="text-[0.9rem] text-ink-700">
+                  Check-In: {SITE_INFO.checkIn} • Check-Out: {SITE_INFO.checkOut}
+                </p>
+                <p className="mt-1 text-[0.82rem] text-ink-700/85">
+                  {SITE_INFO.bookingPolicy}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="py-6 px-[18px] sm:p-9 rounded-[22px] bg-white border border-cream-300 shadow-[var(--shadow-card-lg)]">
+          {submittedInquiry ? (
+            <div className="text-center py-4 px-2" role="status">
+              <span
+                className="w-[68px] h-[68px] mx-auto mb-4 rounded-full bg-forest-100 text-forest-700 flex items-center justify-center"
+                aria-hidden="true"
+              >
+                <CheckCircle2 size={36} />
+              </span>
+              <h3 className="text-[2rem] mb-2">Booking Inquiry Ready</h3>
+              <p className="text-ink-700 mb-[22px]">
+                Thank you, <strong>{submittedInquiry.fullName}</strong>. Your stay details for{' '}
+                <strong>{submittedInquiry.roomType}</strong> ({submittedInquiry.checkIn} to{' '}
+                {submittedInquiry.checkOut}) are prepared.
+              </p>
+
+              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left p-[18px] rounded-[14px] bg-cream-100 border border-cream-300 mb-6">
+                <div>
+                  <dt className="text-[0.76rem] uppercase tracking-[0.08em] text-ink-500">
+                    Room Category
+                  </dt>
+                  <dd className="font-semibold text-forest-900">{submittedInquiry.roomType}</dd>
+                </div>
+                <div>
+                  <dt className="text-[0.76rem] uppercase tracking-[0.08em] text-ink-500">
+                    Guests
+                  </dt>
+                  <dd className="font-semibold text-forest-900">{submittedInquiry.guests}</dd>
+                </div>
+                <div>
+                  <dt className="text-[0.76rem] uppercase tracking-[0.08em] text-ink-500">
+                    Contact
+                  </dt>
+                  <dd className="font-semibold text-forest-900">{submittedInquiry.phone}</dd>
+                </div>
+                <div>
+                  <dt className="text-[0.76rem] uppercase tracking-[0.08em] text-ink-500">
+                    Boat Safari Desk
+                  </dt>
+                  <dd className="font-semibold text-forest-900">
+                    {submittedInquiry.includeSafari ? 'Requested' : 'Not requested'}
+                  </dd>
+                </div>
+              </dl>
+
+              <div className="flex flex-wrap justify-center gap-3">
+                <a href={buildMailtoHref(submittedInquiry)} className={BTN_GOLD}>
+                  <Send size={16} aria-hidden="true" />
+                  Send Inquiry via Email
+                </a>
+                <a
+                  href={`tel:${SITE_INFO.phones[0].replace(/[^+\d]/g, '')}`}
+                  className={BTN_FOREST}
+                >
+                  <Phone size={16} aria-hidden="true" />
+                  Call {SITE_INFO.phones[0]}
+                </a>
+                <button type="button" onClick={handleReset} className={BTN_OUTLINE_FOREST}>
+                  <RotateCcw size={15} aria-hidden="true" />
+                  New Inquiry
+                </button>
+              </div>
+            </div>
+          ) : (
+            <form className="flex flex-col gap-[18px]" onSubmit={handleSubmit} noValidate>
+              <div className="mb-1.5 pb-4 border-b border-cream-200">
+                <h3 className="text-[1.85rem] mb-1">Send a Booking Inquiry</h3>
+                <p className="text-[0.9rem] text-ink-500">
+                  No advance card required — quick response from our hosts.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="fullName" className="text-[0.84rem] font-semibold text-forest-900">
+                    Full Name *
+                  </label>
+                  <input
+                    id="fullName"
+                    name="fullName"
+                    type="text"
+                    placeholder="e.g., Ananya Mohanty"
+                    className={INPUT_CLASS}
+                    value={formData.fullName}
+                    onChange={handleChange}
+                  />
+                  {errors.fullName && (
+                    <span className="text-[0.78rem] text-[#b42318] font-medium">
+                      {errors.fullName}
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="phone" className="text-[0.84rem] font-semibold text-forest-900">
+                    Phone / WhatsApp *
+                  </label>
+                  <input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    placeholder="+91 98XXXXXXXX"
+                    className={INPUT_CLASS}
+                    value={formData.phone}
+                    onChange={handleChange}
+                  />
+                  {errors.phone && (
+                    <span className="text-[0.78rem] text-[#b42318] font-medium">
+                      {errors.phone}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="email" className="text-[0.84rem] font-semibold text-forest-900">
+                    Email Address
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    placeholder="you@example.com"
+                    className={INPUT_CLASS}
+                    value={formData.email}
+                    onChange={handleChange}
+                  />
+                  {errors.email && (
+                    <span className="text-[0.78rem] text-[#b42318] font-medium">
+                      {errors.email}
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="roomType" className="text-[0.84rem] font-semibold text-forest-900">
+                    Room Preference *
+                  </label>
+                  <select
+                    id="roomType"
+                    name="roomType"
+                    className={INPUT_CLASS}
+                    value={formData.roomType}
+                    onChange={handleChange}
+                  >
+                    {ROOMS_DATA.map((room) => (
+                      <option key={room.id} value={room.name}>
+                        {room.name}
+                        {room.priceNumeric ? ` (${room.price} ${room.unit})` : ''}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="flex flex-col gap-1.5 min-w-0">
+                  <label htmlFor="checkIn" className="text-[0.84rem] font-semibold text-forest-900">
+                    Check-In *
+                  </label>
+                  <input
+                    id="checkIn"
+                    name="checkIn"
+                    type="date"
+                    min={todayStr}
+                    className={INPUT_CLASS}
+                    value={formData.checkIn}
+                    onChange={handleChange}
+                  />
+                  {errors.checkIn && (
+                    <span className="text-[0.78rem] text-[#b42318] font-medium">
+                      {errors.checkIn}
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-1.5 min-w-0">
+                  <label htmlFor="checkOut" className="text-[0.84rem] font-semibold text-forest-900">
+                    Check-Out *
+                  </label>
+                  <input
+                    id="checkOut"
+                    name="checkOut"
+                    type="date"
+                    min={formData.checkIn || todayStr}
+                    className={INPUT_CLASS}
+                    value={formData.checkOut}
+                    onChange={handleChange}
+                  />
+                  {errors.checkOut && (
+                    <span className="text-[0.78rem] text-[#b42318] font-medium">
+                      {errors.checkOut}
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-1.5 min-w-0">
+                  <label htmlFor="guests" className="text-[0.84rem] font-semibold text-forest-900">
+                    Guests
+                  </label>
+                  <select
+                    id="guests"
+                    name="guests"
+                    className={INPUT_CLASS}
+                    value={formData.guests}
+                    onChange={handleChange}
+                  >
+                    <option value="1 Guest">1 Guest</option>
+                    <option value="2 Guests">2 Guests</option>
+                    <option value="3 Guests">3 Guests</option>
+                    <option value="4+ Guests (Group)">4+ Guests (Group)</option>
+                  </select>
+                </div>
+              </div>
+
+              <label className="flex items-center gap-2.5 text-[0.9rem] text-ink-700 cursor-pointer">
+                <input
+                  type="checkbox"
+                  name="includeSafari"
+                  className="w-[18px] h-[18px] accent-forest-800 cursor-pointer"
+                  checked={formData.includeSafari}
+                  onChange={handleChange}
+                />
+                <span>Include boat safari &amp; sanctuary entry permit assistance</span>
+              </label>
+
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="message" className="text-[0.84rem] font-semibold text-forest-900">
+                  Special Requests or Arrival Notes
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="3"
+                  placeholder="Share station pickup needs, meal preferences, or extra bedding requests..."
+                  className={INPUT_CLASS}
+                  value={formData.message}
+                  onChange={handleChange}
+                />
+              </div>
+
+              <button type="submit" className={`${BTN_GOLD} w-full mt-1.5`}>
+                Submit Booking Inquiry
+                <Send size={16} aria-hidden="true" />
+              </button>
+            </form>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
