@@ -53,7 +53,7 @@ export default function Hero() {
                 idx === 1 ? 'sm:border-r-0 lg:border-r lg:border-cream-50/14' : ''
               }`}
             >
-              <span className="font-display text-[1.95rem] font-bold text-gold-400 leading-[1.1]">
+              <span className="font-body lining-nums tabular-nums text-[1.45rem] sm:text-[1.65rem] font-bold tracking-[-0.01em] text-gold-400 leading-[1.15]">
                 {stat.value}
               </span>
               <span className="text-[0.84rem] text-cream-50/78 mt-0.5">{stat.label}</span>
