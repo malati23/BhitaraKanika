@@ -7,6 +7,7 @@ import ExploreSection from '../components/ExploreSection/ExploreSection';
 import FacilitiesSection from '../components/FacilitiesSection/FacilitiesSection';
 import GallerySection from '../components/GallerySection/GallerySection';
 import BookingSection from '../components/BookingSection/BookingSection';
+import LocationMapSection from '../components/LocationMapSection/LocationMapSection';
 
 export default function HomePage() {
   const [searchParams] = useSearchParams();
@@ -28,6 +29,7 @@ export default function HomePage() {
       <FacilitiesSection />
       <GallerySection previewLimit={10} />
       <BookingSection selectedRoom={selectedRoom} />
+      <LocationMapSection />
     </>
   );
 }

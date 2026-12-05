@@ -1,5 +1,6 @@
 import PageBanner from '../components/PageBanner/PageBanner';
 import BookingSection from '../components/BookingSection/BookingSection';
+import LocationMapSection from '../components/LocationMapSection/LocationMapSection';
 import { HERO_DATA } from '../data/homestayData';
 
 export default function ContactPage() {
@@ -12,6 +13,7 @@ export default function ContactPage() {
         backgroundImage={HERO_DATA.image}
       />
       <BookingSection />
+      <LocationMapSection />
     </>
   );
 }

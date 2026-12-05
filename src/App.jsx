@@ -6,6 +6,7 @@ import WhatsAppButton from './components/WhatsAppButton/WhatsAppButton';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import RoomsPage from './pages/RoomsPage';
+import RoomDetailPage from './pages/RoomDetailPage';
 import AttractionsPage from './pages/AttractionsPage';
 import FacilitiesPage from './pages/FacilitiesPage';
 import GalleryPage from './pages/GalleryPage';
@@ -23,6 +24,8 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/rooms" element={<RoomsPage />} />
+          <Route path="/room" element={<RoomsPage />} />
+          <Route path="/rooms/:roomId" element={<RoomDetailPage />} />
           <Route path="/attractions" element={<AttractionsPage />} />
           <Route path="/facilities" element={<FacilitiesPage />} />
           <Route path="/gallery" element={<GalleryPage />} />

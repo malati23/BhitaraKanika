@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail, Instagram, Facebook, Youtube, MessageCircle } from 'lucide-react';
+import { MapPin, Phone, Instagram, Facebook, Youtube, MessageCircle } from 'lucide-react';
 import { NAV_LINKS, ROOMS_DATA, SITE_INFO } from '../../data/homestayData';
 import { CONTAINER_CLASS } from '../../utils/uiClasses';
 
@@ -144,15 +144,6 @@ export default function Footer() {
                 ))}
               </div>
             </li>
-            <li className="flex items-start gap-[11px] text-[0.9rem]">
-              <Mail size={17} className="text-gold-400 shrink-0 mt-[3px]" aria-hidden="true" />
-              <a
-                href={`mailto:${SITE_INFO.email}`}
-                className="break-words transition-colors duration-[220ms] hover:text-gold-400"
-              >
-                {SITE_INFO.email}
-              </a>
-            </li>
           </ul>
         </div>
       </div>
@@ -164,7 +155,17 @@ export default function Footer() {
           <p>
             © {year} {SITE_INFO.name}. All rights reserved.
           </p>
-          <p>Bankual, Dangamal • Bhitarkanika National Park, Odisha</p>
+          <p>
+            Powered by{' '}
+            <a
+              href="https://briskodetechnology.com/"
+              target="_blank"
+              rel="noreferrer"
+              className="text-gold-400 font-semibold transition-colors duration-[220ms] hover:text-gold-200 hover:underline"
+            >
+              Briskode Technology Pvt. Ltd.
+            </a>
+          </p>
         </div>
       </div>
     </footer>

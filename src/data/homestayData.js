@@ -46,11 +46,27 @@ export const SITE_INFO = {
 export const NAV_LINKS = [
   { label: 'Home', path: '/' },
   { label: 'About', path: '/about' },
+  { label: 'Rooms', path: '/rooms' },
   { label: 'Facilities', path: '/facilities' },
   { label: 'Gallery', path: '/gallery' },
   { label: 'Blog', path: '/blog' },
   { label: 'Contact', path: '/contact' },
 ];
+
+export const ROOMS_ABOUT_DATA = {
+  eyebrow: 'About Our Rooms',
+  title: 'Restful Forest-Side Stays Crafted for Every Traveller',
+  description:
+    'Tucked inside our peaceful gated courtyard in Bankual, Dangamal, all 9 accommodations at Bhitarkanika Mangroves Home Stay open onto manicured lawns, tropical palms, and our boating pond. Whether you choose our exclusive VIP Suite, modern AC Rooms, or breezy Non-AC village rooms, you enjoy clean cotton linens, geyser-equipped attached baths, room service from SWAD A/C Family Restaurant, and quiet nights minutes from Dangamal Safari Jetty.',
+  image: uploadedRoomsWingImg,
+  imageAlt: 'Forest-green guest room wing with veranda steps and garden pots at Bhitarkanika Mangroves Home Stay',
+  highlights: [
+    { label: 'Total Inventory', value: '9 Rooms (1 VIP, 3 AC, 5 Non-AC)' },
+    { label: 'Check-In / Check-Out', value: '12:00 PM / 10:00 AM' },
+    { label: 'In-Room Comforts', value: 'Attached Bath, Geyser & TV' },
+    { label: 'Booking Policy', value: '50% Advance • GST Applicable' },
+  ],
+};
 
 export const HERO_DATA = {
   eyebrow: 'Bankual, Dangamal • Bhitarkanika National Park, Odisha',
@@ -114,6 +130,13 @@ export const ROOMS_DATA = [
     image: uploadedVipLoungeImg,
     imageAlt:
       'VIP Suite lounge seating with plush green sofa set, wooden coffee table, framed wall art, and television',
+    gallery: [uploadedVipLoungeImg, roomVipImg, uploadedCourtyardWideImg],
+    highlights: [
+      'Private lounge seating area with green sofa set & wooden coffee table',
+      'Spacious 420 sq. ft. layout tailored for couples and small families',
+      'Direct courtyard garden access with evening sit-out and pond views',
+      'Prompt in-room dining from SWAD A/C Family Restaurant',
+    ],
     amenities: [
       'Air Conditioning',
       'Geyser (Hot & Cold Water)',
@@ -141,6 +164,13 @@ export const ROOMS_DATA = [
     image: uploadedBedroomImg,
     imageAlt:
       'Clean AC homestay bedroom with double bed, crisp white linens, dark cushions, and fresh towels',
+    gallery: [uploadedBedroomImg, roomAcImg, uploadedRoomsWingImg],
+    highlights: [
+      '3 ground-floor AC rooms overlooking manicured lawns & potted palms',
+      'Crisp white cotton bedding, fresh towels & split air conditioning',
+      'Attached modern bathroom with geyser hot & cold running water',
+      'Minutes from Dangamal Safari Boat Jetty & Crocodile Centre',
+    ],
     amenities: [
       'Split Air Conditioning',
       'Double / Twin Bedding',
@@ -168,6 +198,13 @@ export const ROOMS_DATA = [
     image: roomNonAcImg,
     imageAlt:
       'Cozy Non-AC homestay room with handwoven bedding, ceiling fan, and open garden window',
+    gallery: [roomNonAcImg, uploadedRoomsWingImg, uploadedEveningGazeboImg],
+    highlights: [
+      '5 cozy eco-friendly rooms designed for natural cross-ventilation',
+      'Budget-friendly tariff at ₹2099 per night with full homestay care',
+      'Mosquito-screened windows, ceiling fan & attached bath with geyser',
+      'Ideal for solo wildlife enthusiasts, students & group expeditions',
+    ],
     amenities: [
       'Natural Cross-Ventilation',
       'High-Speed Ceiling Fan',
