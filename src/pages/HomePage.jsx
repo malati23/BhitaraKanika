@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import SeoHead from '../components/SeoHead/SeoHead';
 import Hero from '../components/Hero/Hero';
 import AboutSection from '../components/AboutSection/AboutSection';
 import RoomsSection from '../components/RoomsSection/RoomsSection';
@@ -22,6 +23,11 @@ export default function HomePage() {
 
   return (
     <>
+      <SeoHead
+        title="Bhitarkanika Mangroves Home Stay | Eco-Tourism & Nature Retreat, Odisha"
+        description="Stay at Bhitarkanika Mangroves Home Stay in Bankual, Dangamal near Bhitarkanika National Park. Book VIP Suite, AC & Non-AC rooms, Odia dining, and boat safaris."
+        canonicalPath="/"
+      />
       <Hero />
       <AboutSection />
       <RoomsSection onSelectRoom={setSelectedRoom} />

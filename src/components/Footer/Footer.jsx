@@ -81,7 +81,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h4 className="font-display text-[1.35rem] text-gold-400 mb-[18px]">Explore</h4>
+          <h3 className="font-display text-[1.35rem] text-gold-400 mb-[18px]">Explore</h3>
           <ul className="flex flex-col gap-2.5">
             {NAV_LINKS.map((link) => (
               <li key={link.path}>
@@ -97,7 +97,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h4 className="font-display text-[1.35rem] text-gold-400 mb-[18px]">Accommodations</h4>
+          <h3 className="font-display text-[1.35rem] text-gold-400 mb-[18px]">Accommodations</h3>
           <ul className="flex flex-col gap-2.5">
             {ROOMS_DATA.map((room) => (
               <li key={room.id}>
@@ -122,9 +122,9 @@ export default function Footer() {
         </div>
 
         <div>
-          <h4 className="font-display text-[1.35rem] text-gold-400 mb-[18px]">
+          <h3 className="font-display text-[1.35rem] text-gold-400 mb-[18px]">
             Contact &amp; Location
-          </h4>
+          </h3>
           <ul className="flex flex-col gap-3.5">
             <li className="flex items-start gap-[11px] text-[0.9rem]">
               <MapPin size={17} className="text-gold-400 shrink-0 mt-[3px]" aria-hidden="true" />

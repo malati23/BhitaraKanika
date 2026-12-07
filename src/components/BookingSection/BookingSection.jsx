@@ -7,12 +7,11 @@ import {
   CheckCircle2,
   Send,
   RotateCcw,
+  Loader2,
 } from 'lucide-react';
 import { BOOKING_PREVIEW, ROOMS_DATA, SITE_INFO } from '../../data/homestayData';
 import {
-  BTN_FOREST,
   BTN_GOLD,
-  BTN_OUTLINE_FOREST,
   CONTAINER_CLASS,
   SECTION_CLASS,
 } from '../../utils/uiClasses';
@@ -33,10 +32,31 @@ const INITIAL_FORM = {
 const INPUT_CLASS =
   'w-full min-w-0 py-3 px-3.5 rounded-lg border-[1.5px] border-cream-300 bg-cream-50 text-ink-900 text-[0.94rem] transition-all duration-[220ms] focus:outline-none focus:border-forest-700 focus:bg-white focus:shadow-[0_0_0_3px_rgba(39,81,60,0.14)]';
 
+const FORM_NAME = 'booking-inquiry';
+const BOOKING_STORAGE_KEY = 'bhitarkanika_last_booking';
+
 export default function BookingSection({ selectedRoom }) {
   const [formData, setFormData] = useState(INITIAL_FORM);
+  const [botField, setBotField] = useState('');
   const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedInquiry, setSubmittedInquiry] = useState(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('booking') === 'success') {
+      try {
+        const saved = sessionStorage.getItem(BOOKING_STORAGE_KEY);
+        const parsed = saved ? JSON.parse(saved) : null;
+        setSubmittedInquiry(parsed || { ...INITIAL_FORM, fullName: 'Guest' });
+      } catch {
+        setSubmittedInquiry({ ...INITIAL_FORM, fullName: 'Guest' });
+      }
+      window.history.replaceState({}, '', `${window.location.pathname}${window.location.hash}`);
+    }
+  }, []);
 
   useEffect(() => {
     if (selectedRoom) {
@@ -80,39 +100,69 @@ export default function BookingSection({ selectedRoom }) {
     return nextErrors;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
     }
-    setSubmittedInquiry({ ...formData });
+
+    setSubmitError('');
+    setIsSubmitting(true);
+
+    const payload = {
+      'form-name': FORM_NAME,
+      'bot-field': botField,
+      subject: `New Room Booking: ${formData.roomType} — ${formData.fullName.trim() || 'Guest'} (${formData.checkIn} to ${formData.checkOut})`,
+      fullName: formData.fullName.trim(),
+      phone: formData.phone.trim(),
+      email: formData.email.trim(),
+      roomType: formData.roomType,
+      checkIn: formData.checkIn,
+      checkOut: formData.checkOut,
+      guests: formData.guests,
+      includeSafari: formData.includeSafari ? 'Yes, requested' : 'Not requested',
+      message: formData.message.trim(),
+    };
+
+    try {
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(payload).toString(),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Submission failed with status ${response.status}`);
+      }
+
+      try {
+        sessionStorage.setItem(BOOKING_STORAGE_KEY, JSON.stringify(formData));
+      } catch {
+        // Ignore storage errors
+      }
+      setSubmittedInquiry({ ...formData });
+    } catch {
+      setSubmitError(
+        `Unable to send your booking inquiry right now. Please try again or email ${SITE_INFO.email}.`
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
     setSubmittedInquiry(null);
     setFormData(INITIAL_FORM);
+    setBotField('');
     setErrors({});
-  };
-
-  const buildMailtoHref = (inquiry) => {
-    const subject = encodeURIComponent(
-      `Booking Inquiry: ${inquiry.roomType} (${inquiry.checkIn} to ${inquiry.checkOut})`
-    );
-    const body = encodeURIComponent(
-      `Hello Bhitarkanika Mangroves Home Stay,\n\n` +
-        `Name: ${inquiry.fullName}\n` +
-        `Phone: ${inquiry.phone}\n` +
-        `Email: ${inquiry.email || 'Not provided'}\n` +
-        `Room Preference: ${inquiry.roomType}\n` +
-        `Check-In: ${inquiry.checkIn}\n` +
-        `Check-Out: ${inquiry.checkOut}\n` +
-        `Guests: ${inquiry.guests}\n` +
-        `Boat Safari Assistance: ${inquiry.includeSafari ? 'Yes' : 'No'}\n` +
-        `Notes: ${inquiry.message || 'None'}\n`
-    );
-    return `mailto:${SITE_INFO.email}?subject=${subject}&body=${body}`;
+    setSubmitError('');
+    try {
+      sessionStorage.removeItem(BOOKING_STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
   };
 
   return (
@@ -177,12 +227,9 @@ export default function BookingSection({ selectedRoom }) {
                 <strong className="block text-[0.95rem] text-forest-900 mb-[3px]">
                   Email Inquiries
                 </strong>
-                <a
-                  href={`mailto:${SITE_INFO.email}`}
-                  className="text-[0.9rem] text-ink-700 break-words hover:text-gold-600 hover:underline"
-                >
+                <p className="text-[0.9rem] text-ink-700 break-words">
                   {SITE_INFO.email}
-                </a>
+                </p>
               </div>
             </div>
 
@@ -232,11 +279,12 @@ export default function BookingSection({ selectedRoom }) {
               >
                 <CheckCircle2 size={36} />
               </span>
-              <h3 className="text-[2rem] mb-2">Booking Inquiry Ready</h3>
+              <h3 className="text-[2rem] mb-2">Booking Successfully!</h3>
               <p className="text-ink-700 mb-[22px]">
-                Thank you, <strong>{submittedInquiry.fullName}</strong>. Your stay details for{' '}
+                Thank you, <strong>{submittedInquiry.fullName}</strong>. Your booking request for{' '}
                 <strong>{submittedInquiry.roomType}</strong> ({submittedInquiry.checkIn} to{' '}
-                {submittedInquiry.checkOut}) are prepared.
+                {submittedInquiry.checkOut}) has been submitted successfully. Our hospitality desk
+                will contact you shortly.
               </p>
 
               <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left p-[18px] rounded-[14px] bg-cream-100 border border-cream-300 mb-6">
@@ -268,26 +316,42 @@ export default function BookingSection({ selectedRoom }) {
                 </div>
               </dl>
 
-              <div className="flex flex-wrap justify-center gap-3">
-                <a href={buildMailtoHref(submittedInquiry)} className={BTN_GOLD}>
-                  <Send size={16} aria-hidden="true" />
-                  Send Inquiry via Email
-                </a>
-                <a
-                  href={`tel:${SITE_INFO.phones[0].replace(/[^+\d]/g, '')}`}
-                  className={BTN_FOREST}
-                >
-                  <Phone size={16} aria-hidden="true" />
-                  Call {SITE_INFO.phones[0]}
-                </a>
-                <button type="button" onClick={handleReset} className={BTN_OUTLINE_FOREST}>
+              <div className="flex justify-center">
+                <button type="button" onClick={handleReset} className={BTN_GOLD}>
                   <RotateCcw size={15} aria-hidden="true" />
-                  New Inquiry
+                  Book Another Stay
                 </button>
               </div>
             </div>
           ) : (
-            <form className="flex flex-col gap-[18px]" onSubmit={handleSubmit} noValidate>
+            <form
+              name={FORM_NAME}
+              method="POST"
+              data-netlify="true"
+              data-netlify-honeypot="bot-field"
+              className="flex flex-col gap-[18px]"
+              onSubmit={handleSubmit}
+              noValidate
+            >
+              <input type="hidden" name="form-name" value={FORM_NAME} />
+              <input
+                type="hidden"
+                name="subject"
+                value={`New Room Booking: ${formData.roomType} — ${formData.fullName.trim() || 'Guest'} (${formData.checkIn} to ${formData.checkOut})`}
+              />
+              <p className="hidden" aria-hidden="true">
+                <label>
+                  Don&apos;t fill this out if you&apos;re human:{' '}
+                  <input
+                    name="bot-field"
+                    value={botField}
+                    onChange={(e) => setBotField(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                </label>
+              </p>
+
               <div className="mb-1.5 pb-4 border-b border-cream-200">
                 <h3 className="text-[1.85rem] mb-1">Send a Booking Inquiry</h3>
                 <p className="text-[0.9rem] text-ink-500">
@@ -297,7 +361,10 @@ export default function BookingSection({ selectedRoom }) {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
-                  <label htmlFor="fullName" className="text-[0.84rem] font-semibold text-forest-900">
+                  <label
+                    htmlFor="fullName"
+                    className="text-[0.84rem] font-semibold text-forest-900"
+                  >
                     Full Name *
                   </label>
                   <input
@@ -359,7 +426,10 @@ export default function BookingSection({ selectedRoom }) {
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <label htmlFor="roomType" className="text-[0.84rem] font-semibold text-forest-900">
+                  <label
+                    htmlFor="roomType"
+                    className="text-[0.84rem] font-semibold text-forest-900"
+                  >
                     Room Preference *
                   </label>
                   <select
@@ -381,7 +451,10 @@ export default function BookingSection({ selectedRoom }) {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="flex flex-col gap-1.5 min-w-0">
-                  <label htmlFor="checkIn" className="text-[0.84rem] font-semibold text-forest-900">
+                  <label
+                    htmlFor="checkIn"
+                    className="text-[0.84rem] font-semibold text-forest-900"
+                  >
                     Check-In *
                   </label>
                   <input
@@ -401,7 +474,10 @@ export default function BookingSection({ selectedRoom }) {
                 </div>
 
                 <div className="flex flex-col gap-1.5 min-w-0">
-                  <label htmlFor="checkOut" className="text-[0.84rem] font-semibold text-forest-900">
+                  <label
+                    htmlFor="checkOut"
+                    className="text-[0.84rem] font-semibold text-forest-900"
+                  >
                     Check-Out *
                   </label>
                   <input
@@ -421,7 +497,10 @@ export default function BookingSection({ selectedRoom }) {
                 </div>
 
                 <div className="flex flex-col gap-1.5 min-w-0">
-                  <label htmlFor="guests" className="text-[0.84rem] font-semibold text-forest-900">
+                  <label
+                    htmlFor="guests"
+                    className="text-[0.84rem] font-semibold text-forest-900"
+                  >
                     Guests
                   </label>
                   <select
@@ -443,6 +522,7 @@ export default function BookingSection({ selectedRoom }) {
                 <input
                   type="checkbox"
                   name="includeSafari"
+                  value="Yes, requested"
                   className="w-[18px] h-[18px] accent-forest-800 cursor-pointer"
                   checked={formData.includeSafari}
                   onChange={handleChange}
@@ -465,9 +545,31 @@ export default function BookingSection({ selectedRoom }) {
                 />
               </div>
 
-              <button type="submit" className={`${BTN_GOLD} w-full mt-1.5`}>
-                Submit Booking Inquiry
-                <Send size={16} aria-hidden="true" />
+                {submitError && (
+                  <p
+                    role="alert"
+                    className="text-[0.84rem] text-[#b42318] bg-[#fef3f2] border border-[#fecdca] rounded-lg px-3.5 py-2.5 font-medium"
+                  >
+                    {submitError}
+                  </p>
+                )}
+
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className={`${BTN_GOLD} w-full mt-1.5 disabled:opacity-70 disabled:cursor-not-allowed`}
+              >
+                {isSubmitting ? (
+                  <>
+                    <Loader2 size={16} className="animate-spin" aria-hidden="true" />
+                    Sending Inquiry...
+                  </>
+                ) : (
+                  <>
+                    Submit Booking Inquiry
+                    <Send size={16} aria-hidden="true" />
+                  </>
+                )}
               </button>
             </form>
           )}

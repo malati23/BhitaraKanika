@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { Search } from 'lucide-react';
+import SeoHead from '../components/SeoHead/SeoHead';
 import PageBanner from '../components/PageBanner/PageBanner';
 import SectionHeader from '../components/SectionHeader/SectionHeader';
 import BlogCard from '../components/BlogCard/BlogCard';
@@ -28,6 +29,15 @@ export default function BlogPage() {
 
   return (
     <>
+      <SeoHead
+        title="Travel Blog & Guides | Bhitarkanika Mangroves Home Stay"
+        description="Read Bhitarkanika National Park travel guides, seasonal crocodile & birding calendars, 2-day itineraries, packing tips, and homestay stories from Dangamal, Odisha."
+        canonicalPath="/blog"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Blog', path: '/blog' },
+        ]}
+      />
       <PageBanner
         title="Bhitarkanika Travel Blog"
         subtitle="Seasonal wildlife calendars, 2-day itineraries, safari tips, and homestay stories from Bankual, Dangamal."

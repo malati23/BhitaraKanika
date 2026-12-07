@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import SeoHead from '../components/SeoHead/SeoHead';
 import {
   BedDouble,
   Users,
@@ -35,6 +36,15 @@ export default function RoomsPage() {
 
   return (
     <>
+      <SeoHead
+        title="Rooms & Suites | Bhitarkanika Mangroves Home Stay"
+        description="Explore our 9 forest-side accommodations in Dangamal: 1 VIP Suite, 3 AC Rooms (₹2499/night), and 5 Non-AC Rooms (₹2099/night) with attached baths and garden access."
+        canonicalPath="/rooms"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Rooms', path: '/rooms' },
+        ]}
+      />
       <PageBanner
         title="Rooms &amp; Suites"
         subtitle="Comfortable VIP Suites, AC Rooms (₹2499/night), and breezy Non-AC Rooms (₹2099/night) framed by coastal greenery."

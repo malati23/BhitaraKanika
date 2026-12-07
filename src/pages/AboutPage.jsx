@@ -1,3 +1,4 @@
+import SeoHead from '../components/SeoHead/SeoHead';
 import PageBanner from '../components/PageBanner/PageBanner';
 import AboutSection from '../components/AboutSection/AboutSection';
 import FacilitiesSection from '../components/FacilitiesSection/FacilitiesSection';
@@ -9,6 +10,15 @@ import { CONTAINER_CLASS, SECTION_CLASS } from '../utils/uiClasses';
 export default function AboutPage() {
   return (
     <>
+      <SeoHead
+        title="About Us | Bhitarkanika Mangroves Home Stay, Dangamal"
+        description="Learn about Bhitarkanika Mangroves Home Stay in Bankual, Dangamal, Odisha—our forest-side location, SWAD A/C Family Restaurant, and travel routes from Bhubaneswar, Cuttack & Bhadrak."
+        canonicalPath="/about"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'About', path: '/about' },
+        ]}
+      />
       <PageBanner
         title="About Our Homestay"
         subtitle="Warm Odia hospitality tucked beside the lush mangrove creeks of Dangamal, Bhitarkanika."

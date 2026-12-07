@@ -1,3 +1,4 @@
+import SeoHead from '../components/SeoHead/SeoHead';
 import PageBanner from '../components/PageBanner/PageBanner';
 import ExploreSection from '../components/ExploreSection/ExploreSection';
 import SectionHeader from '../components/SectionHeader/SectionHeader';
@@ -8,6 +9,15 @@ import { CONTAINER_CLASS, SECTION_CLASS } from '../utils/uiClasses';
 export default function AttractionsPage() {
   return (
     <>
+      <SeoHead
+        title="Attractions & Boat Safari | Bhitarkanika Mangroves Home Stay"
+        description="Explore Bhitarkanika National Park trails, Dangamal Crocodile Farm, Bagagahana Bird Sanctuary, Habalikhati Beach, and creek boat safaris from our Dangamal homestay."
+        canonicalPath="/attractions"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Attractions', path: '/attractions' },
+        ]}
+      />
       <PageBanner
         title="Explore Bhitarkanika"
         subtitle="Embark on serene mangrove creek boat safaris, crocodile spotting, and birding tours right from Dangamal."

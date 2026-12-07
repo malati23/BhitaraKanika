@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
+import SeoHead, { SITE_URL } from '../components/SeoHead/SeoHead';
 import {
   ArrowLeft,
   ArrowRight,
@@ -31,6 +32,34 @@ export default function RoomDetailPage() {
     setActivePhotoIndex(0);
   }, [roomId]);
 
+  const roomSchemas = useMemo(() => {
+    if (!room) return [];
+    const schema = {
+      '@type': 'HotelRoom',
+      name: `${room.name} — Bhitarkanika Mangroves Home Stay`,
+      description: room.fullDescription,
+      url: `${SITE_URL}/rooms/${room.id}`,
+      occupancy: {
+        '@type': 'QuantitativeValue',
+        maxValue: room.id === 'vip-suite' ? 3 : 2,
+      },
+      amenityFeature: room.amenities.map((amenity) => ({
+        '@type': 'LocationFeatureSpecification',
+        name: amenity,
+        value: true,
+      })),
+    };
+    if (room.priceNumeric) {
+      schema.offers = {
+        '@type': 'Offer',
+        price: String(room.priceNumeric),
+        priceCurrency: 'INR',
+        availability: 'https://schema.org/InStock',
+      };
+    }
+    return [schema];
+  }, [room]);
+
   if (!room) {
     return <Navigate to="/rooms" replace />;
   }
@@ -47,6 +76,19 @@ export default function RoomDetailPage() {
 
   return (
     <>
+      <SeoHead
+        title={`${room.name} | Bhitarkanika Mangroves Home Stay`}
+        description={`${room.name} (${room.units}, ${room.size}, ${room.capacity})${
+          room.priceNumeric ? ` at ${room.price} ${room.unit}` : ''
+        } at Bhitarkanika Mangroves Home Stay, Bankual, Dangamal. ${room.shortDescription}`}
+        canonicalPath={`/rooms/${room.id}`}
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Rooms', path: '/rooms' },
+          { name: room.name, path: `/rooms/${room.id}` },
+        ]}
+        extraSchemas={roomSchemas}
+      />
       <PageBanner
         title={room.name}
         subtitle={`${room.badge} • ${room.price} ${room.unit} • ${room.capacity}`}

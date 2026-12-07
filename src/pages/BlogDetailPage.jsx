@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
+import SeoHead, { DEFAULT_OG_IMAGE, SITE_URL } from '../components/SeoHead/SeoHead';
 import {
   Calendar,
   Clock,
@@ -37,6 +38,28 @@ export default function BlogDetailPage() {
     saveInfo: false,
   });
   const [commentError, setCommentError] = useState('');
+
+  const articleSchemas = useMemo(() => {
+    if (!post) return [];
+    return [
+      {
+        '@type': 'BlogPosting',
+        headline: post.title,
+        description: post.excerpt,
+        datePublished: '2025-09-12',
+        dateModified: '2025-09-12',
+        author: {
+          '@type': 'Organization',
+          name: 'Bhitarkanika Mangroves Home Stay',
+        },
+        publisher: {
+          '@id': `${SITE_URL}/#lodging`,
+        },
+        mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
+        image: DEFAULT_OG_IMAGE,
+      },
+    ];
+  }, [post]);
 
   if (!post) {
     return <Navigate to="/blog" replace />;
@@ -78,6 +101,20 @@ export default function BlogDetailPage() {
 
   return (
     <>
+      <SeoHead
+        title={`${post.title} | Bhitarkanika Mangroves Home Stay`}
+        description={post.excerpt}
+        canonicalPath={`/blog/${post.slug}`}
+        ogType="article"
+        ogImageAlt={post.imageAlt}
+        articleMeta={{ publishedTime: '2025-09-12T00:00:00+05:30' }}
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Blog', path: '/blog' },
+          { name: post.title, path: `/blog/${post.slug}` },
+        ]}
+        extraSchemas={articleSchemas}
+      />
       <PageBanner
         title={post.title}
         subtitle={`${post.category} • Posted by ${post.author} • ${post.date}`}
@@ -217,9 +254,9 @@ export default function BlogDetailPage() {
                     <ArrowLeft size={14} aria-hidden="true" />
                     Previous Post
                   </span>
-                  <h4 className="text-[1.15rem] text-forest-900 leading-[1.3]">
+                  <h3 className="text-[1.15rem] text-forest-900 leading-[1.3]">
                     {prevPost.title}
-                  </h4>
+                  </h3>
                 </Link>
               ) : (
                 <div />
@@ -234,9 +271,9 @@ export default function BlogDetailPage() {
                     Next Post
                     <ArrowRight size={14} aria-hidden="true" />
                   </span>
-                  <h4 className="text-[1.15rem] text-forest-900 leading-[1.3]">
+                  <h3 className="text-[1.15rem] text-forest-900 leading-[1.3]">
                     {nextPost.title}
-                  </h4>
+                  </h3>
                 </Link>
               )}
             </nav>

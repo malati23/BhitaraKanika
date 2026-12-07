@@ -65,9 +65,10 @@ export default function FacilitiesSection({ showMoreLink = true }) {
               <div className="relative aspect-[16/10] overflow-hidden">
                 <img
                   src={spot.image}
-                  alt={spot.title}
+                  alt={`${spot.title} at Bhitarkanika Mangroves Home Stay in Dangamal`}
                   className="w-full h-full object-cover transition-transform duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
                   loading="lazy"
+                  decoding="async"
                 />
                 <span className="absolute top-3.5 left-3.5 py-1 px-3 rounded-full bg-forest-950/82 border border-gold-400/45 text-gold-400 text-[0.72rem] font-semibold uppercase tracking-[0.08em] backdrop-blur-[6px]">
                   {spot.tag}
