@@ -287,7 +287,7 @@ export default function BlogDetailPage() {
               </h3>
               <p className="text-cream-50/78 text-[0.9rem] sm:text-[0.94rem]">
                 Reserve our VIP Suite, AC Rooms (₹2499/night), or Non-AC Rooms (₹2099/night) in
-                Bankual, Dangamal.
+                Bankual, Dangamala.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row flex-wrap gap-3 w-full sm:w-auto shrink-0">

@@ -11,8 +11,8 @@ export default function AboutPage() {
   return (
     <>
       <SeoHead
-        title="About Us | Bhitarkanika Mangroves Home Stay, Dangamal"
-        description="Learn about Bhitarkanika Mangroves Home Stay in Bankual, Dangamal, Odisha—our forest-side location, SWAD A/C Family Restaurant, and travel routes from Bhubaneswar, Cuttack & Bhadrak."
+        title="About Us | Bhitarkanika Mangroves Home Stay, Dangamala"
+        description="Learn about Bhitarkanika Mangroves Home Stay in Bankual, Dangamala, Odisha—our forest-side location, SWAD A/C Family Restaurant, and travel routes from Bhubaneswar, Cuttack & Bhadrak."
         canonicalPath="/about"
         breadcrumbs={[
           { name: 'Home', path: '/' },
@@ -21,7 +21,7 @@ export default function AboutPage() {
       />
       <PageBanner
         title="About Our Homestay"
-        subtitle="Warm Odia hospitality tucked beside the lush mangrove creeks of Dangamal, Bhitarkanika."
+        subtitle="Warm Odia hospitality tucked beside the lush mangrove creeks of Dangamala, Bhitarkanika."
         breadcrumb="About"
         backgroundImage={HERO_DATA.image}
       />
@@ -31,7 +31,7 @@ export default function AboutPage() {
       <section className={`${SECTION_CLASS} bg-cream-100`}>
         <div className={CONTAINER_CLASS}>
           <SectionHeader
-            eyebrow="Reaching Dangamal"
+            eyebrow="Reaching Dangamala"
             title="How to Reach Bhitarkanika Mangroves Home Stay"
             subtitle="Well connected by road and rail from major coastal Odisha hubs, with pickup assistance available on request."
           />
@@ -43,7 +43,7 @@ export default function AboutPage() {
               <h3 className="text-[1.4rem] mb-2">From Bhubaneswar Airport (BBI)</h3>
               <p className="text-[0.92rem] text-ink-700">
                 Scenic highway drive via Cuttack, Chandikhol, Pattamundai, and Rajnagar straight to
-                Bankual, Dangamal. Private cab transfers can be pre-arranged through our desk.
+                Bankual, Dangamala. Private cab transfers can be pre-arranged through our desk.
               </p>
             </article>
             <article className="p-[26px] rounded-[14px] bg-white border border-cream-300 shadow-[var(--shadow-card-sm)]">
@@ -63,7 +63,7 @@ export default function AboutPage() {
               <h3 className="text-[1.4rem] mb-2">From Cuttack Junction</h3>
               <p className="text-[0.92rem] text-ink-700">
                 Direct road connectivity through Kendrapara and Rajnagar town leading right to the
-                forest-side gates of Dangamal Wildlife Sanctuary.
+                forest-side gates of Dangamala Wildlife Sanctuary.
               </p>
             </article>
           </div>

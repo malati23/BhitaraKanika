@@ -30,7 +30,7 @@ export default function AboutSection({ showMoreLink = true }) {
               <strong className="block font-display text-[1.2rem] text-gold-400 leading-[1.1]">
                 Eco-Sanctuary Stay
               </strong>
-              <span className="text-[0.8rem] text-cream-50/80">Bankual, Dangamal • Odisha</span>
+              <span className="text-[0.8rem] text-cream-50/80">Bankual, Dangamala • Odisha</span>
             </div>
           </div>
         </div>

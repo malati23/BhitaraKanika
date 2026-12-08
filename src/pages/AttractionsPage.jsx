@@ -11,7 +11,7 @@ export default function AttractionsPage() {
     <>
       <SeoHead
         title="Attractions & Boat Safari | Bhitarkanika Mangroves Home Stay"
-        description="Explore Bhitarkanika National Park trails, Dangamal Crocodile Farm, Bagagahana Bird Sanctuary, Habalikhati Beach, and creek boat safaris from our Dangamal homestay."
+        description="Explore Bhitarkanika National Park trails, Dangamala Crocodile Farm, Bagagahana Bird Sanctuary, Habalikhati Beach, and creek boat safaris from our Dangamala homestay."
         canonicalPath="/attractions"
         breadcrumbs={[
           { name: 'Home', path: '/' },
@@ -20,7 +20,7 @@ export default function AttractionsPage() {
       />
       <PageBanner
         title="Explore Bhitarkanika"
-        subtitle="Embark on serene mangrove creek boat safaris, crocodile spotting, and birding tours right from Dangamal."
+        subtitle="Embark on serene mangrove creek boat safaris, crocodile spotting, and birding tours right from Dangamala."
         breadcrumb="Attractions"
         backgroundImage={EXPLORE_EXPERIENCES[0].image}
       />
@@ -32,7 +32,7 @@ export default function AttractionsPage() {
           <SectionHeader
             eyebrow="Around the Sanctuary"
             title="Key Attractions Near Our Homestay"
-            subtitle="Everything worth discovering in Bhitarkanika National Park lies within easy reach of Bankual, Dangamal."
+            subtitle="Everything worth discovering in Bhitarkanika National Park lies within easy reach of Bankual, Dangamala."
           />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {NEARBY_ATTRACTIONS.map((place) => (

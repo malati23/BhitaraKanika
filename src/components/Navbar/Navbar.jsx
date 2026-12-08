@@ -56,7 +56,7 @@ export default function Navbar() {
               Bhitarkanika Mangroves
             </span>
             <span className="text-[0.56rem] min-[420px]:text-[0.68rem] uppercase tracking-[0.12em] sm:tracking-[0.18em] text-gold-400 mt-0.5 truncate">
-              Home Stay • Dangamal
+              Home Stay • Dangamala
             </span>
           </span>
         </Link>

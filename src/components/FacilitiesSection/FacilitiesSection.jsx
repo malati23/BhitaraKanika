@@ -65,7 +65,7 @@ export default function FacilitiesSection({ showMoreLink = true }) {
               <div className="relative aspect-[16/10] overflow-hidden">
                 <img
                   src={spot.image}
-                  alt={`${spot.title} at Bhitarkanika Mangroves Home Stay in Dangamal`}
+                  alt={`${spot.title} at Bhitarkanika Mangroves Home Stay in Dangamala`}
                   className="w-full h-full object-cover transition-transform duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
                   loading="lazy"
                   decoding="async"

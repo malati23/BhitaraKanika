@@ -80,7 +80,7 @@ export default function RoomDetailPage() {
         title={`${room.name} | Bhitarkanika Mangroves Home Stay`}
         description={`${room.name} (${room.units}, ${room.size}, ${room.capacity})${
           room.priceNumeric ? ` at ${room.price} ${room.unit}` : ''
-        } at Bhitarkanika Mangroves Home Stay, Bankual, Dangamal. ${room.shortDescription}`}
+        } at Bhitarkanika Mangroves Home Stay, Bankual, Dangamala. ${room.shortDescription}`}
         canonicalPath={`/rooms/${room.id}`}
         breadcrumbs={[
           { name: 'Home', path: '/' },
@@ -150,7 +150,7 @@ export default function RoomDetailPage() {
               <div className="flex flex-wrap items-baseline justify-between gap-3 pb-5 mb-5 border-b border-cream-200">
                 <div>
                   <span className="inline-block text-[0.75rem] font-bold uppercase tracking-[0.14em] text-gold-600 mb-1">
-                    {room.units} • Bankual, Dangamal
+                    {room.units} • Bankual, Dangamala
                   </span>
                   <h2 className="text-[2rem] sm:text-[2.35rem] text-forest-900">{room.name}</h2>
                 </div>

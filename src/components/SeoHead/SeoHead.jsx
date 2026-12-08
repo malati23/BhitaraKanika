@@ -33,7 +33,7 @@ export function buildLodgingSchema() {
     logo: `${SITE_URL}/logo.png`,
     image: DEFAULT_OG_IMAGE,
     description:
-      'Forest-side eco-tourism homestay near Dangamal Safari Jetty and Bhitarkanika National Park in Kendrapara, Odisha, offering VIP Suite, AC Rooms, Non-AC Rooms, and authentic Odia dining.',
+      'Forest-side eco-tourism homestay near Dangamala Safari Jetty and Bhitarkanika National Park in Kendrapara, Odisha, offering VIP Suite, AC Rooms, Non-AC Rooms, and authentic Odia dining.',
     telephone: SITE_INFO.phones,
     email: SITE_INFO.email,
     checkinTime: '10:30',

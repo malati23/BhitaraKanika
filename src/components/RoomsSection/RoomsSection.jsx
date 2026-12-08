@@ -12,7 +12,7 @@ export default function RoomsSection({ onSelectRoom, showViewAllLink = true }) {
         <SectionHeader
           eyebrow="Accommodations"
           title="Thoughtfully Crafted Stays Amidst the Mangroves"
-          subtitle="Choose from 1 spacious VIP Suite, 3 modern AC Rooms (₹2499/night), or 5 cozy Non-AC Rooms (₹2099/night)—crafted for restful stays near Dangamal Jetty."
+          subtitle="Choose from 1 spacious VIP Suite, 3 modern AC Rooms (₹2499/night), or 5 cozy Non-AC Rooms (₹2099/night)—crafted for restful stays near Dangamala Jetty."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">

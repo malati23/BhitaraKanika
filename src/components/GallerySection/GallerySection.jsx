@@ -52,7 +52,7 @@ export default function GallerySection({ showAllLink = true, previewLimit = null
         <SectionHeader
           eyebrow="Visual Journey"
           title="Moments Across the Creeks &amp; Courtyard"
-          subtitle="Explore golden mornings on the river, lush mangrove canopies, coastal wildlife, and the calm ambiance of our Dangamal homestay."
+          subtitle="Explore golden mornings on the river, lush mangrove canopies, coastal wildlife, and the calm ambiance of our Dangamala homestay."
         />
 
         <div

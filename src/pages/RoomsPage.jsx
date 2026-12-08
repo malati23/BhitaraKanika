@@ -38,7 +38,7 @@ export default function RoomsPage() {
     <>
       <SeoHead
         title="Rooms & Suites | Bhitarkanika Mangroves Home Stay"
-        description="Explore our 9 forest-side accommodations in Dangamal: 1 VIP Suite, 3 AC Rooms (₹2499/night), and 5 Non-AC Rooms (₹2099/night) with attached baths and garden access."
+        description="Explore our 9 forest-side accommodations in Dangamala: 1 VIP Suite, 3 AC Rooms (₹2499/night), and 5 Non-AC Rooms (₹2099/night) with attached baths and garden access."
         canonicalPath="/rooms"
         breadcrumbs={[
           { name: 'Home', path: '/' },
@@ -65,7 +65,7 @@ export default function RoomsPage() {
               loading="lazy"
             />
             <span className="absolute bottom-4 left-4 py-1.5 px-3.5 rounded-full bg-forest-950/85 border border-gold-400/45 text-gold-400 text-[0.76rem] font-semibold uppercase tracking-[0.08em] backdrop-blur-[6px]">
-              Bankual, Dangamal • Ground-Floor Garden Wing
+              Bankual, Dangamala • Ground-Floor Garden Wing
             </span>
           </div>
 

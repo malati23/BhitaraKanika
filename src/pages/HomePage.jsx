@@ -25,7 +25,7 @@ export default function HomePage() {
     <>
       <SeoHead
         title="Bhitarkanika Mangroves Home Stay | Eco-Tourism & Nature Retreat, Odisha"
-        description="Stay at Bhitarkanika Mangroves Home Stay in Bankual, Dangamal near Bhitarkanika National Park. Book VIP Suite, AC & Non-AC rooms, Odia dining, and boat safaris."
+        description="Stay at Bhitarkanika Mangroves Home Stay in Bankual, Dangamala near Bhitarkanika National Park. Book VIP Suite, AC & Non-AC rooms, Odia dining, and boat safaris."
         canonicalPath="/"
       />
       <Hero />

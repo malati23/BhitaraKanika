@@ -27,14 +27,14 @@ export const BLOG_POSTS = [
     readTime: '5 min read',
     author: 'bhitarkanikamghs',
     image: aboutHomestayImg,
-    imageAlt: 'Courtyard and veranda of Bhitarkanika Mangroves Home Stay in Dangamal',
+    imageAlt: 'Courtyard and veranda of Bhitarkanika Mangroves Home Stay in Dangamala',
     excerpt:
-      'Located at Bankual, Dangamal just minutes from Bhitarkanika Wildlife Sanctuary’s entry gates, our homestay blends forest-side serenity, VIP Suites, AC/Non-AC stays, and SWAD A/C Family dining.',
+      'Located at Bankual, Dangamala just minutes from Bhitarkanika Wildlife Sanctuary’s entry gates, our homestay blends forest-side serenity, VIP Suites, AC/Non-AC stays, and SWAD A/C Family dining.',
     sections: [
       {
-        heading: 'Prime Forest-Side Location Near Dangamal Entry Gate',
+        heading: 'Prime Forest-Side Location Near Dangamala Entry Gate',
         paragraphs: [
-          'When visiting Bhitarkanika National Park, staying close to Dangamal Jetty and the sanctuary gates makes early-morning boat safaris effortless. Situated in Bankual, Dangamal (Kendrapara, Odisha), Bhitarkanika Mangroves Home Stay places you right beside lush greenery and tranquil mangrove creeks.',
+          'When visiting Bhitarkanika National Park, staying close to Dangamala Jetty and the sanctuary gates makes early-morning boat safaris effortless. Situated in Bankual, Dangamala (Kendrapara, Odisha), Bhitarkanika Mangroves Home Stay places you right beside lush greenery and tranquil mangrove creeks.',
         ],
       },
       {
@@ -65,7 +65,7 @@ export const BLOG_POSTS = [
     image: exploreSafariImg,
     imageAlt: 'Traditional wooden eco-safari boat gliding through calm mangrove creek',
     excerpt:
-      'Discover the top experiences in Bhitarkanika National Park—from creek boat safaris and mangrove sky walks to Dangamal Crocodile Centre, Bagagahana birding, and rural Odia village strolls.',
+      'Discover the top experiences in Bhitarkanika National Park—from creek boat safaris and mangrove sky walks to Dangamala Crocodile Centre, Bagagahana birding, and rural Odia village strolls.',
     sections: [
       {
         heading: '1. Wildlife Sightseeing & Creek Boat Cruising',
@@ -74,12 +74,12 @@ export const BLOG_POSTS = [
         ],
       },
       {
-        heading: '2. Sky Walk, Canopy Views & Dangamal Crocodile Centre',
+        heading: '2. Sky Walk, Canopy Views & Dangamala Crocodile Centre',
         bullets: [
           'Canopy & Sky Walk: Take in elevated views above the mangrove foliage and spot kingfishers and coastal birds.',
-          'Dangamal Crocodile Research & Breeding Centre: Learn about Bhitarkanika’s globally recognized conservation milestone and view giant estuarine crocodiles including the rare white crocodile (Gori).',
+          'Dangamala Crocodile Research & Breeding Centre: Learn about Bhitarkanika’s globally recognized conservation milestone and view giant estuarine crocodiles including the rare white crocodile (Gori).',
           'Bird Watching at Bagagahana: Spot over 200 resident and migratory bird species, including storks, herons, egrets, and eight varieties of kingfishers.',
-          'Nature Trails & Village Walks: Stroll through buffer-zone trails and welcoming rural Odia villages around Dangamal.',
+          'Nature Trails & Village Walks: Stroll through buffer-zone trails and welcoming rural Odia villages around Dangamala.',
         ],
       },
     ],
@@ -174,13 +174,13 @@ export const BLOG_POSTS = [
     image: heroMangroveImg,
     imageAlt: 'Golden sunrise over Bhitarkanika mangrove creeks',
     excerpt:
-      'A complete 2-day travel blueprint for exploring India’s “Mini Amazon”—covering boat safaris, sunset creeks, Dangamal Crocodile Museum, bird-rich dawn trails, and local Odia cuisine.',
+      'A complete 2-day travel blueprint for exploring India’s “Mini Amazon”—covering boat safaris, sunset creeks, Dangamala Crocodile Museum, bird-rich dawn trails, and local Odia cuisine.',
     sections: [
       {
         heading: 'Day 1: Arrival, River Creeks & Sunset Serenity',
         bullets: [
           'Morning: Arrive at Bhitarkanika Mangroves Home Stay, check in, and enjoy a freshly cooked traditional Odia breakfast.',
-          'Afternoon: Depart from nearby Dangamal Jetty for your primary boat safari through dense mangrove creeks to spot basking saltwater crocodiles, kingfishers, herons, and egrets.',
+          'Afternoon: Depart from nearby Dangamala Jetty for your primary boat safari through dense mangrove creeks to spot basking saltwater crocodiles, kingfishers, herons, and egrets.',
           'Evening: Return for a calm riverside sunset, relax in the garden lawn or optional bonfire, and dine on authentic Odia seafood or vegetarian specialties.',
         ],
       },
@@ -188,7 +188,7 @@ export const BLOG_POSTS = [
         heading: 'Day 2: Dawn Birding, Conservation & Village Culture',
         bullets: [
           'Early Morning: Set out on a dawn excursion toward bird-rich zones and forest watchtowers, keeping watch for spotted deer and wild boars along water edges.',
-          'Late Morning: Visit the Dangamal Crocodile Breeding Centre and Interpretation Museum.',
+          'Late Morning: Visit the Dangamala Crocodile Breeding Centre and Interpretation Museum.',
           'Afternoon: Savour a relaxed homestay lunch followed by a gentle walk through nearby rural villages before departing with unforgettable memories.',
         ],
       },
@@ -298,7 +298,7 @@ export const BLOG_POSTS = [
         bullets: [
           'Sunset Boat Rides: Glide quietly down emerald creeks bathed in golden coastal twilight.',
           'Intimate Dining: Enjoy freshly prepared local Odia meals and evening tea amidst our landscaped garden courtyard.',
-          'Effortless Proximity: Reach Dangamal Jetty and nature trails in minutes without exhausting commutes.',
+          'Effortless Proximity: Reach Dangamala Jetty and nature trails in minutes without exhausting commutes.',
         ],
       },
     ],
@@ -437,7 +437,7 @@ export const BLOG_POSTS = [
         heading: 'Higher Direct Wildlife Sightings & Fewer Crowds',
         bullets: [
           'Crocodile & Wildlife Density: Whereas Sundarbans tiger sightings are famously elusive, Bhitarkanika boat safaris consistently reward visitors with sightings of giant saltwater crocodiles, spotted deer, monitor lizards, and vibrant kingfishers.',
-          'Serene Atmosphere: Far less commercialized and uncrowded, Bhitarkanika delivers a raw, tranquil wildlife experience paired with warm homestay hospitality at Dangamal.',
+          'Serene Atmosphere: Far less commercialized and uncrowded, Bhitarkanika delivers a raw, tranquil wildlife experience paired with warm homestay hospitality at Dangamala.',
         ],
       },
     ],
@@ -567,7 +567,7 @@ export const BLOG_POSTS = [
     image: uploadedSwadRestaurantImg,
     imageAlt: 'SWAD A/C Family Restaurant at Bhitarkanika Mangroves Home Stay',
     excerpt:
-      'Bridging budget-friendly eco-stays and modern resort comforts—discover why solo photographers, couples, families, and tour groups choose our Dangamal sanctuary.',
+      'Bridging budget-friendly eco-stays and modern resort comforts—discover why solo photographers, couples, families, and tour groups choose our Dangamala sanctuary.',
     sections: [
       {
         heading: 'Designed for Solo Explorers, Couples, Families & Groups',

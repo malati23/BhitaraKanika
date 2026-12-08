@@ -18,8 +18,8 @@ export default function LocationMapSection() {
       <div className={CONTAINER_CLASS}>
         <SectionHeader
           eyebrow="Location &amp; Directions"
-          title="Find Us in Dangamal, Bhitarkanika"
-          subtitle="Conveniently situated at Bankual, Dangamal—just minutes from Bhitarkanika National Park gates and Dangamal Safari Boat Jetty."
+          title="Find Us in Dangamala, Bhitarkanika"
+          subtitle="Conveniently situated at Bankual, Dangamala—just minutes from Bhitarkanika National Park gates and Dangamala Safari Boat Jetty."
         />
 
         <div className="rounded-[22px] overflow-hidden bg-white border border-cream-300 shadow-[var(--shadow-card-lg)]">
@@ -43,7 +43,7 @@ export default function LocationMapSection() {
               <div className="flex flex-wrap gap-2.5 pl-0 sm:pl-7 text-[0.8rem] text-gold-200">
                 <span className="inline-flex items-center gap-1.5 py-1 px-3 rounded-full bg-cream-50/8 border border-gold-400/25">
                   <Compass size={13} className="text-gold-400" aria-hidden="true" />
-                  5 min to Dangamal Safari Jetty
+                  5 min to Dangamala Safari Jetty
                 </span>
                 <span className="inline-flex items-center gap-1.5 py-1 px-3 rounded-full bg-cream-50/8 border border-gold-400/25">
                   10 min walk to Crocodile Farm &amp; Museum

@@ -32,7 +32,7 @@ export const SITE_INFO = {
   name: 'Bhitarkanika Mangroves Home Stay',
   shortName: 'Bhitarkanika Mangroves',
   logo: logoImg,
-  tagline: 'Forest-Side Eco Stay & Resort • Dangamal',
+  tagline: 'Forest-Side Eco Stay & Resort • Dangamala',
   address: 'Bankual, Dangamala, Kendrapara, Odisha 754248',
   phones: ['+91-8328898151', '+91-9937954728'],
   email: 'bhitarkanikamangroveshomestay@gmail.com',
@@ -40,7 +40,7 @@ export const SITE_INFO = {
   checkOut: '9:00 AM',
   bookingPolicy:
     'Rates are subject to seasonal variations and applicable GST (approx. 12%). A 50% advance confirms reservations.',
-  coordinatesNote: 'Forest-side property minutes from Dangamal Jetty & Bhitarkanika National Park',
+  coordinatesNote: 'Forest-side property minutes from Dangamala Jetty & Bhitarkanika National Park',
 };
 
 export const NAV_LINKS = [
@@ -57,7 +57,7 @@ export const ROOMS_ABOUT_DATA = {
   eyebrow: 'About Our Rooms',
   title: 'Restful Forest-Side Stays Crafted for Every Traveller',
   description:
-    'Tucked inside our peaceful gated courtyard in Bankual, Dangamal, all 9 accommodations at Bhitarkanika Mangroves Home Stay open onto manicured lawns, tropical palms, and our boating pond. Whether you choose our exclusive VIP Suite, modern AC Rooms, or breezy Non-AC village rooms, you enjoy clean cotton linens, geyser-equipped attached baths, room service from SWAD A/C Family Restaurant, and quiet nights minutes from Dangamal Safari Jetty.',
+    'Tucked inside our peaceful gated courtyard in Bankual, Dangamala, all 9 accommodations at Bhitarkanika Mangroves Home Stay open onto manicured lawns, tropical palms, and our boating pond. Whether you choose our exclusive VIP Suite, modern AC Rooms, or breezy Non-AC village rooms, you enjoy clean cotton linens, geyser-equipped attached baths, room service from SWAD A/C Family Restaurant, and quiet nights minutes from Dangamala Safari Jetty.',
   image: uploadedRoomsWingImg,
   imageAlt: 'Forest-green guest room wing with veranda steps and garden pots at Bhitarkanika Mangroves Home Stay',
   highlights: [
@@ -69,7 +69,7 @@ export const ROOMS_ABOUT_DATA = {
 };
 
 export const HERO_DATA = {
-  eyebrow: 'Bankual, Dangamal • Bhitarkanika National Park, Odisha',
+  eyebrow: 'Bankual, Dangamala • Bhitarkanika National Park, Odisha',
   heading: 'Discover the Beauty of Bhitarkanika',
   subtitle: 'Experience Nature, Wildlife and Comfortable Homestay',
   image: heroMangroveImg,
@@ -86,7 +86,7 @@ export const ABOUT_DATA = {
   eyebrow: 'Welcome to Bhitarkanika Mangroves Home Stay',
   title: 'Traditional Indian Homestay Warmth Blended with Modern Forest-Side Comfort',
   paragraphs: [
-    'Positioned forest-side amidst the lush greenery and tranquil rivers of Bankual, Dangamal, Bhitarkanika Mangroves Home Stay offers a peaceful retreat just minutes from the entry gates and boat safari boarding points of Bhitarkanika Wildlife Sanctuary & National Park.',
+    'Positioned forest-side amidst the lush greenery and tranquil rivers of Bankual, Dangamala, Bhitarkanika Mangroves Home Stay offers a peaceful retreat just minutes from the entry gates and boat safari boarding points of Bhitarkanika Wildlife Sanctuary & National Park.',
     'Designed for nature lovers, families, and wildlife photographers, our property features 9 thoughtfully arranged stays—1 spacious VIP Suite, 3 modern AC Rooms, and 5 homely Non-AC Rooms—surrounded by manicured lawns, a boating pond, children’s play garden, and our on-site SWAD A/C Family Restaurant serving authentic Odia & multi-cuisine meals.',
   ],
   image: aboutHomestayImg,
@@ -169,7 +169,7 @@ export const ROOMS_DATA = [
       '3 ground-floor AC rooms overlooking manicured lawns & potted palms',
       'Crisp white cotton bedding, fresh towels & split air conditioning',
       'Attached modern bathroom with geyser hot & cold running water',
-      'Minutes from Dangamal Safari Boat Jetty & Crocodile Centre',
+      'Minutes from Dangamala Safari Boat Jetty & Crocodile Centre',
     ],
     amenities: [
       'Split Air Conditioning',
@@ -223,9 +223,9 @@ export const EXPLORE_EXPERIENCES = [
     title: 'Bhitarkanika National Park & Trails',
     subtitle: 'Gateway to India’s “Mini-Amazon” — Canopy Walk, Watchtowers & Creeks',
     description:
-      'Minutes from our Bankual, Dangamal homestay stands the welcome gate of Bhitarkanika National Park. Explore elevated sky/canopy walks, jungle buffer trails, and watchtowers framed by Brahmani and Baitarani tidal creeks.',
+      'Minutes from our Bankual, Dangamala homestay stands the welcome gate of Bhitarkanika National Park. Explore elevated sky/canopy walks, jungle buffer trails, and watchtowers framed by Brahmani and Baitarani tidal creeks.',
     highlights: [
-      'Dangamal Entry Gate Proximity',
+      'Dangamala Entry Gate Proximity',
       'Sky Walk & Canopy Walkways',
       'Jungle Trails & Watchtowers',
     ],
@@ -255,10 +255,10 @@ export const EXPLORE_EXPERIENCES = [
     title: 'Saltwater Crocodiles & Creek Safari',
     subtitle: 'Giant estuarine crocodiles basking beside tidal mangrove roots',
     description:
-      'Home to a massive population of giant saltwater crocodiles and Dangamal’s famed breeding centre, Bhitarkanika rewards creek boat safaris with close-up sightings of crocodiles basking along mudflats, water monitors, and spotted deer.',
+      'Home to a massive population of giant saltwater crocodiles and Dangamala’s famed breeding centre, Bhitarkanika rewards creek boat safaris with close-up sightings of crocodiles basking along mudflats, water monitors, and spotted deer.',
     highlights: [
       'Licensed Creek Boat Safaris',
-      'Dangamal Crocodile Centre',
+      'Dangamala Crocodile Centre',
       'Mudflat Basking & Rare Gori',
     ],
     bestTime: 'Morning & Late Afternoon Cruises',
@@ -269,13 +269,13 @@ export const EXPLORE_EXPERIENCES = [
 
 export const NEARBY_ATTRACTIONS = [
   {
-    name: 'Dangamal Crocodile Farm & Museum',
+    name: 'Dangamala Crocodile Farm & Museum',
     distance: '10 min walk / 1.2 km',
     description:
       'Home to the renowned saltwater crocodile conservation centre—where visitors can see giant estuarine crocodiles including rare white crocodiles like Gori.',
   },
   {
-    name: 'Dangamal Safari Boat Jetty',
+    name: 'Dangamala Safari Boat Jetty',
     distance: '5 min drive / 1.5 km',
     description:
       'Main embarkation point for forest-department licensed boat safaris through Bhitarkanika’s winding tidal creeks and watchtowers.',
@@ -288,7 +288,7 @@ export const NEARBY_ATTRACTIONS = [
   },
   {
     name: 'Habalikhati Beach & Kanika Ruins',
-    distance: 'Excursion from Dangamal',
+    distance: 'Excursion from Dangamala',
     description:
       'Pristine, tranquil coastal shoreline bordering the sanctuary alongside ancient temples and historic Kanika heritage sites.',
   },
@@ -383,7 +383,7 @@ export const FACILITY_SPOTLIGHTS = [
 export const BOOKING_PREVIEW = {
   image: uploadedNightSignImg,
   imageAlt: 'Evening view of Bhitarkanika Mangroves Home Stay illuminated frontage',
-  caption: 'Bankual, Dangamal • Walk-In & Pre-Booked Stays Welcome',
+  caption: 'Bankual, Dangamala • Walk-In & Pre-Booked Stays Welcome',
 };
 
 export const GALLERY_DATA = [

@@ -31,7 +31,7 @@ export default function BlogPage() {
     <>
       <SeoHead
         title="Travel Blog & Guides | Bhitarkanika Mangroves Home Stay"
-        description="Read Bhitarkanika National Park travel guides, seasonal crocodile & birding calendars, 2-day itineraries, packing tips, and homestay stories from Dangamal, Odisha."
+        description="Read Bhitarkanika National Park travel guides, seasonal crocodile & birding calendars, 2-day itineraries, packing tips, and homestay stories from Dangamala, Odisha."
         canonicalPath="/blog"
         breadcrumbs={[
           { name: 'Home', path: '/' },
@@ -40,7 +40,7 @@ export default function BlogPage() {
       />
       <PageBanner
         title="Bhitarkanika Travel Blog"
-        subtitle="Seasonal wildlife calendars, 2-day itineraries, safari tips, and homestay stories from Bankual, Dangamal."
+        subtitle="Seasonal wildlife calendars, 2-day itineraries, safari tips, and homestay stories from Bankual, Dangamala."
         breadcrumb="Blog"
         backgroundImage={HERO_DATA.image}
       />

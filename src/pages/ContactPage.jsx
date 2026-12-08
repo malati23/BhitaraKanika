@@ -18,7 +18,7 @@ export default function ContactPage() {
       />
       <PageBanner
         title="Contact &amp; Reservations"
-        subtitle="Reach our Dangamal homestay desk for room availability, group packages, and boat safari inquiries."
+        subtitle="Reach our Dangamala homestay desk for room availability, group packages, and boat safari inquiries."
         breadcrumb="Contact"
         backgroundImage={HERO_DATA.image}
       />

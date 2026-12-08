@@ -31,7 +31,7 @@ export default function Footer() {
           </Link>
 
           <p className="text-[0.91rem] text-cream-50/72 mb-[22px] max-w-[340px]">
-            An authentic forest-side eco-homestay near Dangamal Jetty and Bhitarkanika National
+            An authentic forest-side eco-homestay near Dangamala Jetty and Bhitarkanika National
             Park—offering serene accommodation, home-cooked Odia cuisine, and guided mangrove
             adventures.
           </p>

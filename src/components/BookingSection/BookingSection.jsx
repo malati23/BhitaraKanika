@@ -230,7 +230,7 @@ export default function BookingSection({ selectedRoom }) {
           <SectionHeader
             eyebrow="Reservations &amp; Concierge"
             title="Reserve Your Mangrove Sanctuary"
-            subtitle="Share your preferred dates and room choice. Our Dangamal hospitality desk confirms availability, seasonal tariff details, and boat safari permits directly."
+            subtitle="Share your preferred dates and room choice. Our Dangamala hospitality desk confirms availability, seasonal tariff details, and boat safari permits directly."
             align="left"
           />
 
