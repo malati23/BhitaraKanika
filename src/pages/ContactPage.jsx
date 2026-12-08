@@ -9,7 +9,7 @@ export default function ContactPage() {
     <>
       <SeoHead
         title="Contact & Reservations | Bhitarkanika Mangroves Home Stay"
-        description="Contact Bhitarkanika Mangroves Home Stay at Bankual, Dangamal, Rajnagar, Kendrapara, Odisha (+91-8328898151, +91-9937954728) for room inquiries, boat safaris & directions."
+        description="Contact Bhitarkanika Mangroves Home Stay at Bankual, Dangamala, Kendrapara, Odisha 754248 (+91-8328898151, +91-9937954728) for room inquiries, boat safaris & directions."
         canonicalPath="/contact"
         breadcrumbs={[
           { name: 'Home', path: '/' },

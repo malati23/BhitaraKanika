@@ -33,7 +33,7 @@ export const SITE_INFO = {
   shortName: 'Bhitarkanika Mangroves',
   logo: logoImg,
   tagline: 'Forest-Side Eco Stay & Resort • Dangamal',
-  address: 'Bankual, Dangamal, Rajnagar, Kendrapara, Odisha – 754248, India',
+  address: 'Bankual, Dangamala, Kendrapara, Odisha 754248',
   phones: ['+91-8328898151', '+91-9937954728'],
   email: 'bhitarkanikamangroveshomestay@gmail.com',
   checkIn: '10:30 AM',

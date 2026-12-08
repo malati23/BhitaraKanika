@@ -40,7 +40,7 @@ export function buildLodgingSchema() {
     checkoutTime: '09:00',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Bankual, Dangamal, Rajnagar',
+      streetAddress: 'Bankual, Dangamala',
       addressLocality: 'Kendrapara',
       addressRegion: 'Odisha',
       postalCode: '754248',

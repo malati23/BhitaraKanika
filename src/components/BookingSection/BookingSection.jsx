@@ -33,7 +33,7 @@ const INPUT_CLASS =
   'w-full min-w-0 py-3 px-3.5 rounded-lg border-[1.5px] border-cream-300 bg-cream-50 text-ink-900 text-[0.94rem] transition-all duration-[220ms] focus:outline-none focus:border-forest-700 focus:bg-white focus:shadow-[0_0_0_3px_rgba(39,81,60,0.14)]';
 
 // Replace this Web3Forms access key when switching to your live booking email (from https://web3forms.com)
-const WEB3FORMS_ACCESS_KEY = '2bd36ca9-a23a-4824-860c-5d9408b03487';
+const WEB3FORMS_ACCESS_KEY = 'aeb10c8c-e3dd-496c-a84e-f6bf8ee6608e';
 const WEB3FORMS_API_URL = 'https://api.web3forms.com/submit';
 const BOOKING_STORAGE_KEY = 'bhitarkanika_last_booking';
 

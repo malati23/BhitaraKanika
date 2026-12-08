@@ -4,7 +4,7 @@ import { BTN_GOLD, CONTAINER_CLASS, SECTION_CLASS } from '../../utils/uiClasses'
 import SectionHeader from '../SectionHeader/SectionHeader';
 
 const MAP_QUERY =
-  'Bhitarkanika Mangroves Home Stay, Bankual, Dangamal, Rajnagar, Kendrapara, Odisha 754248';
+  'Bhitarkanika Mangroves Home Stay, Bankual, Dangamala, Kendrapara, Odisha 754248';
 const MAP_EMBED_URL = `https://maps.google.com/maps?q=${encodeURIComponent(
   MAP_QUERY
 )}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
