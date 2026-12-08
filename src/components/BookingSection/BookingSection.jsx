@@ -32,12 +32,14 @@ const INITIAL_FORM = {
 const INPUT_CLASS =
   'w-full min-w-0 py-3 px-3.5 rounded-lg border-[1.5px] border-cream-300 bg-cream-50 text-ink-900 text-[0.94rem] transition-all duration-[220ms] focus:outline-none focus:border-forest-700 focus:bg-white focus:shadow-[0_0_0_3px_rgba(39,81,60,0.14)]';
 
-const FORM_NAME = 'booking-inquiry';
+// Replace this Web3Forms access key when switching to your live booking email (from https://web3forms.com)
+const WEB3FORMS_ACCESS_KEY = '2bd36ca9-a23a-4824-860c-5d9408b03487';
+const WEB3FORMS_API_URL = 'https://api.web3forms.com/submit';
 const BOOKING_STORAGE_KEY = 'bhitarkanika_last_booking';
 
 export default function BookingSection({ selectedRoom }) {
   const [formData, setFormData] = useState(INITIAL_FORM);
-  const [botField, setBotField] = useState('');
+  const [honeyField, setHoneyField] = useState('');
   const [errors, setErrors] = useState({});
   const [submitError, setSubmitError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -111,30 +113,44 @@ export default function BookingSection({ selectedRoom }) {
     setSubmitError('');
     setIsSubmitting(true);
 
-    const payload = {
-      'form-name': FORM_NAME,
-      'bot-field': botField,
-      subject: `New Room Booking: ${formData.roomType} — ${formData.fullName.trim() || 'Guest'} (${formData.checkIn} to ${formData.checkOut})`,
-      fullName: formData.fullName.trim(),
-      phone: formData.phone.trim(),
-      email: formData.email.trim(),
-      roomType: formData.roomType,
-      checkIn: formData.checkIn,
-      checkOut: formData.checkOut,
-      guests: formData.guests,
-      includeSafari: formData.includeSafari ? 'Yes, requested' : 'Not requested',
-      message: formData.message.trim(),
-    };
+    const trimmedEmail = formData.email.trim();
 
     try {
-      const response = await fetch('/', {
+      const response = await fetch(WEB3FORMS_API_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(payload).toString(),
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New Room Booking: ${formData.roomType} — ${formData.fullName.trim() || 'Guest'} (${formData.checkIn} to ${formData.checkOut})`,
+          from_name: SITE_INFO.name,
+          ...(trimmedEmail
+            ? { email: trimmedEmail }
+            : { 'Email Address': 'Not provided' }),
+          'Full Name': formData.fullName.trim(),
+          'Phone / WhatsApp': formData.phone.trim(),
+          'Room Preference': formData.roomType,
+          'Check-In Date': formData.checkIn,
+          'Check-Out Date': formData.checkOut,
+          Guests: formData.guests,
+          'Boat Safari & Permit Assistance': formData.includeSafari
+            ? 'Yes, requested'
+            : 'Not requested',
+          'Special Requests / Arrival Notes': formData.message.trim() || 'None',
+          ...(honeyField ? { botcheck: true } : {}),
+        }),
       });
 
-      if (!response.ok) {
-        throw new Error(`Submission failed with status ${response.status}`);
+      const result = await response.json().catch(() => ({}));
+      const isSuccess =
+        response.ok && (result.success === true || result.success === 'true');
+
+      if (!isSuccess) {
+        throw new Error(
+          result.message || `Submission failed with status ${response.status}`
+        );
       }
 
       try {
@@ -143,19 +159,59 @@ export default function BookingSection({ selectedRoom }) {
         // Ignore storage errors
       }
       setSubmittedInquiry({ ...formData });
-    } catch {
+    } catch (err) {
       setSubmitError(
-        `Unable to send your booking inquiry right now. Please try again or email ${SITE_INFO.email}.`
+        err?.message && !err.message.startsWith('Submission failed') && !err.message.includes('Failed to fetch')
+          ? err.message
+          : `Unable to send your booking inquiry right now. Please try again or email ${SITE_INFO.email}.`
       );
     } finally {
       setIsSubmitting(false);
     }
   };
 
+  const buildWhatsAppMessage = () => {
+    const lines = [
+      `*New Booking Inquiry — ${SITE_INFO.name}*`,
+      '',
+      `*Full Name:* ${formData.fullName.trim()}`,
+      `*Phone / WhatsApp:* ${formData.phone.trim()}`,
+      `*Email:* ${formData.email.trim() || 'Not provided'}`,
+      `*Room Preference:* ${formData.roomType}`,
+      `*Check-In:* ${formData.checkIn}`,
+      `*Check-Out:* ${formData.checkOut}`,
+      `*Guests:* ${formData.guests}`,
+      `*Boat Safari & Permit Assistance:* ${formData.includeSafari ? 'Yes, requested' : 'Not requested'}`,
+      `*Special Requests / Notes:* ${formData.message.trim() || 'None'}`,
+    ];
+    return lines.join('\n');
+  };
+
+  const handleWhatsAppSubmit = () => {
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+
+    setSubmitError('');
+    const whatsappNumber = SITE_INFO.phones[0].replace(/[^0-9]/g, '');
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+      buildWhatsAppMessage()
+    )}`;
+    const link = document.createElement('a');
+    link.href = whatsappUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  };
+
   const handleReset = () => {
     setSubmittedInquiry(null);
     setFormData(INITIAL_FORM);
-    setBotField('');
+    setHoneyField('');
     setErrors({});
     setSubmitError('');
     try {
@@ -325,32 +381,20 @@ export default function BookingSection({ selectedRoom }) {
             </div>
           ) : (
             <form
-              name={FORM_NAME}
-              method="POST"
-              data-netlify="true"
-              data-netlify-honeypot="bot-field"
               className="flex flex-col gap-[18px]"
               onSubmit={handleSubmit}
               noValidate
             >
-              <input type="hidden" name="form-name" value={FORM_NAME} />
               <input
-                type="hidden"
-                name="subject"
-                value={`New Room Booking: ${formData.roomType} — ${formData.fullName.trim() || 'Guest'} (${formData.checkIn} to ${formData.checkOut})`}
+                type="text"
+                name="botcheck"
+                value={honeyField}
+                onChange={(e) => setHoneyField(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                className="hidden"
+                aria-hidden="true"
               />
-              <p className="hidden" aria-hidden="true">
-                <label>
-                  Don&apos;t fill this out if you&apos;re human:{' '}
-                  <input
-                    name="bot-field"
-                    value={botField}
-                    onChange={(e) => setBotField(e.target.value)}
-                    tabIndex={-1}
-                    autoComplete="off"
-                  />
-                </label>
-              </p>
 
               <div className="mb-1.5 pb-4 border-b border-cream-200">
                 <h3 className="text-[1.85rem] mb-1">Send a Booking Inquiry</h3>
@@ -545,32 +589,51 @@ export default function BookingSection({ selectedRoom }) {
                 />
               </div>
 
-                {submitError && (
-                  <p
-                    role="alert"
-                    className="text-[0.84rem] text-[#b42318] bg-[#fef3f2] border border-[#fecdca] rounded-lg px-3.5 py-2.5 font-medium"
-                  >
-                    {submitError}
-                  </p>
-                )}
+              {submitError && (
+                <p
+                  role="alert"
+                  className="text-[0.84rem] text-[#b42318] bg-[#fef3f2] border border-[#fecdca] rounded-lg px-3.5 py-2.5 font-medium"
+                >
+                  {submitError}
+                </p>
+              )}
 
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className={`${BTN_GOLD} w-full mt-1.5 disabled:opacity-70 disabled:cursor-not-allowed`}
-              >
-                {isSubmitting ? (
-                  <>
-                    <Loader2 size={16} className="animate-spin" aria-hidden="true" />
-                    Sending Inquiry...
-                  </>
-                ) : (
-                  <>
-                    Submit Booking Inquiry
-                    <Send size={16} aria-hidden="true" />
-                  </>
-                )}
-              </button>
+              <div className="flex flex-col gap-3 mt-1.5">
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className={`${BTN_GOLD} w-full disabled:opacity-70 disabled:cursor-not-allowed`}
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 size={16} className="animate-spin" aria-hidden="true" />
+                      Sending Inquiry...
+                    </>
+                  ) : (
+                    <>
+                      Submit Booking Inquiry
+                      <Send size={16} aria-hidden="true" />
+                    </>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  disabled={isSubmitting}
+                  onClick={handleWhatsAppSubmit}
+                  className="inline-flex items-center justify-center gap-2.5 w-full px-[22px] py-3 sm:px-7 sm:py-3.5 rounded-full font-semibold text-[0.9rem] sm:text-[0.95rem] tracking-[0.02em] border-[1.5px] border-transparent bg-[#169c4c] hover:bg-[#12803e] text-white shadow-[var(--shadow-card-sm)] cursor-pointer transition-all duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-card-md)] focus-visible:outline-[3px] focus-visible:outline-gold-400 focus-visible:outline-offset-[3px] disabled:opacity-70 disabled:cursor-not-allowed motion-reduce:hover:translate-y-0"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    className="w-[18px] h-[18px] shrink-0"
+                    aria-hidden="true"
+                  >
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.08c-.24.68-1.42 1.3-1.97 1.38-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.74-.64-3.06-1.32-5.06-4.4-5.21-4.6-.15-.21-1.24-1.65-1.24-3.15s.78-2.23 1.06-2.54c.28-.3.61-.38.81-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.26.62.87 2.13.95 2.28.08.15.13.33.03.54-.1.2-.15.33-.3.51-.15.18-.32.4-.46.53-.15.15-.31.32-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.31.15.49.13.67-.08.18-.2.77-.9.97-1.21.21-.3.41-.25.69-.15.28.1 1.79.85 2.1 1 .31.15.51.23.59.35.08.13.08.73-.16 1.41z" />
+                  </svg>
+                  Send via WhatsApp
+                </button>
+              </div>
             </form>
           )}
         </div>

@@ -36,8 +36,8 @@ export function buildLodgingSchema() {
       'Forest-side eco-tourism homestay near Dangamal Safari Jetty and Bhitarkanika National Park in Kendrapara, Odisha, offering VIP Suite, AC Rooms, Non-AC Rooms, and authentic Odia dining.',
     telephone: SITE_INFO.phones,
     email: SITE_INFO.email,
-    checkinTime: '12:00',
-    checkoutTime: '10:00',
+    checkinTime: '10:30',
+    checkoutTime: '09:00',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Bankual, Dangamal, Rajnagar',

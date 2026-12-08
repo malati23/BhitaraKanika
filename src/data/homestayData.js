@@ -36,8 +36,8 @@ export const SITE_INFO = {
   address: 'Bankual, Dangamal, Rajnagar, Kendrapara, Odisha – 754248, India',
   phones: ['+91-8328898151', '+91-9937954728'],
   email: 'bhitarkanikamangroveshomestay@gmail.com',
-  checkIn: '12:00 PM',
-  checkOut: '10:00 AM',
+  checkIn: '10:30 AM',
+  checkOut: '9:00 AM',
   bookingPolicy:
     'Rates are subject to seasonal variations and applicable GST (approx. 12%). A 50% advance confirms reservations.',
   coordinatesNote: 'Forest-side property minutes from Dangamal Jetty & Bhitarkanika National Park',
@@ -62,7 +62,7 @@ export const ROOMS_ABOUT_DATA = {
   imageAlt: 'Forest-green guest room wing with veranda steps and garden pots at Bhitarkanika Mangroves Home Stay',
   highlights: [
     { label: 'Total Inventory', value: '9 Rooms (1 VIP, 3 AC, 5 Non-AC)' },
-    { label: 'Check-In / Check-Out', value: '12:00 PM / 10:00 AM' },
+    { label: 'Check-In / Check-Out', value: '10:30 AM / 9:00 AM' },
     { label: 'In-Room Comforts', value: 'Attached Bath, Geyser & TV' },
     { label: 'Booking Policy', value: '50% Advance • GST Applicable' },
   ],

@@ -93,7 +93,7 @@ export default function Navbar() {
             <span>{SITE_INFO.phones[0]}</span>
           </a>
           <div className="hidden min-[1000px]:block">
-            <Link to="/#booking" className={`${BTN_GOLD} !py-2.5 !px-5 !text-[0.86rem]`}>
+            <Link to="/contact" className={`${BTN_GOLD} !py-2.5 !px-5 !text-[0.86rem]`}>
               Book Stay
             </Link>
           </div>
@@ -140,7 +140,11 @@ export default function Navbar() {
             ))}
           </ul>
           <div className="mt-7 pt-6 border-t border-cream-50/14 flex flex-col gap-3.5">
-            <Link to="/#booking" className={`${BTN_GOLD} w-full`}>
+            <Link
+              to="/contact"
+              onClick={() => setMenuOpen(false)}
+              className={`${BTN_GOLD} w-full`}
+            >
               Book Your Stay
             </Link>
             <a
