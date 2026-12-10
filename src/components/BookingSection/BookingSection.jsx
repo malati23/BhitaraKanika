@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Phone,
   Mail,
@@ -319,7 +320,13 @@ export default function BookingSection({ selectedRoom }) {
                   Check-In: {SITE_INFO.checkIn} • Check-Out: {SITE_INFO.checkOut}
                 </p>
                 <p className="mt-1 text-[0.82rem] text-ink-700/85">
-                  {SITE_INFO.bookingPolicy}
+                  {SITE_INFO.bookingPolicy}{' '}
+                  <Link
+                    to="/cancellation-policy"
+                    className="font-semibold text-forest-800 underline hover:text-forest-900"
+                  >
+                    View Cancellation &amp; Refund Policy
+                  </Link>
                 </p>
               </div>
             </div>
