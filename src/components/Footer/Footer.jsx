@@ -93,6 +93,14 @@ export default function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link
+                to="/cancellation-policy"
+                className="text-[0.92rem] text-cream-50/78 transition-all duration-[220ms] hover:text-gold-400 hover:pl-1"
+              >
+                Cancellation Policy
+              </Link>
+            </li>
           </ul>
         </div>
 
